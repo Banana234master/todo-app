@@ -1,0 +1,29 @@
+.container {
+  margin-top: 159px;
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: center;
+}
+.NewWork {
+  display: flex;
+  gap: 11px;
+}
+.writeTask {
+  width: 381px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #3e1671;
+  background-color: #0d0714;
+  color: #9e78cf;
+  padding-left: 10px;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 16px;
+}
+.addTask {
+  width: 40px;
+  height: 40px;
+  background-color: #9e78cf;
+  border-radius: 10px;
+  border-width: 1px;
+}
