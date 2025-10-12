@@ -6,3 +6,9 @@
 body {
   background-color: #0d0714;
 }
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  margin-top: 160px;
+}

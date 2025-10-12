@@ -4,10 +4,10 @@ import { ToDo } from "./componets/ToDo/ToDo";
 
 export const App = () => {
   return (
-    <div>
+    <main>
       <NewWork />
       <ToDo />
       <DoneWork />
-    </div>
+    </main>
   );
 };
