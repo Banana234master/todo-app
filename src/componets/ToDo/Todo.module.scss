@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.namesBlock {
+  display: flex;
+  justify-content: flex-start;
+
+  h4 {
+    color: white;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 16px;
+  }
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.listItems {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #15101c;
+  border-radius: 10px;
+  width: 432px;
+  height: 75px;
+  padding: 0 20px;
+
+  .itemsNames {
+    color: #9e78cf;
+    font-family: Play;
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0;
+  }
+
+  div {
+    display: flex;
+    gap: 8px;
+  }
+}
