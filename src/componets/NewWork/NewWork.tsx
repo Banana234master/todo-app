@@ -1,25 +1,31 @@
-import Krest from "../../assets/krest.svg";
+import { type SubmitHandler, useForm } from "react-hook-form";
 
 import styles from "./NewWork.module.scss";
 
-/* Добавляет контент, который введен в поле “Новая задача”.
-   Кнопка должна быть отключена, если поле пустое. 
-   Когда кнопка отключена она должна быть серого цвета,
-    а при наведении на нее курсор должен становиться перечеркнутым. */
+interface myForm {
+  newDo: string;
+}
 
 export const NewWork = () => {
+  const { register, handleSubmit, watch } = useForm<myForm>();
+  const value = watch("newDo");
+  const onSubmit: SubmitHandler<myForm> = (data) => {
+    console.log(data);
+  };
   return (
-    <div className={`${styles.container}`}>
-      <section className={`${styles.NewWork}`}>
+    <section className={`${styles.container}`}>
+      <form className={`${styles.NewWork}`} onSubmit={handleSubmit(onSubmit)}>
         <input
-          className={`${styles.writeTask}`}
           type="text"
           placeholder="Новая задача"
+          {...register("newDo", { required: true })}
+          className={`${styles.writeTask}`}
         />
-        <button className={`${styles.addTask}`}>
-          <img src={Krest} alt="крестик добавить" />
-        </button>
-      </section>
-    </div>
+        <button
+          type="submit"
+          className={value === "" ? styles.Error : styles.addTask}
+        ></button>
+      </form>
+    </section>
   );
 };
