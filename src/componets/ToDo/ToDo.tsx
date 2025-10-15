@@ -21,7 +21,7 @@ export const ToDo = () => {
             <p className={`${styles.itemsNames}`}>Помыть посуду</p>
             <div>
               <input type="checkbox" name="" id="" />
-              <img src={Musorka} alt="" />
+              <img src={Musorka} alt="кнопка удалить задачу" />
             </div>
           </li>
           <li className={`${styles.listItems}`}>
