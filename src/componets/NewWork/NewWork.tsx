@@ -1,4 +1,7 @@
 import { type SubmitHandler, useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
+
+import { addTask } from "../../Store/taskSlisce";
 
 import styles from "./NewWork.module.scss";
 
@@ -7,10 +10,11 @@ interface myForm {
 }
 
 export const NewWork = () => {
+  const dispatch = useDispatch();
   const { register, handleSubmit, watch } = useForm<myForm>();
   const value = watch("newDo");
   const onSubmit: SubmitHandler<myForm> = (data) => {
-    console.log(data);
+    dispatch(addTask({ id: Date.now(), text: data.newDo }));
   };
   return (
     <section className={`${styles.container}`}>
