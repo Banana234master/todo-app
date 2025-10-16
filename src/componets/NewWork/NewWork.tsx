@@ -11,10 +11,11 @@ interface myForm {
 
 export const NewWork = () => {
   const dispatch = useDispatch();
-  const { register, handleSubmit, watch } = useForm<myForm>();
+  const { register, handleSubmit, watch, reset } = useForm<myForm>();
   const value = watch("newDo");
   const onSubmit: SubmitHandler<myForm> = (data) => {
     dispatch(addTask({ id: Date.now(), text: data.newDo }));
+    reset();
   };
   return (
     <section className={`${styles.container}`}>
