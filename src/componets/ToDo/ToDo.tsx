@@ -7,7 +7,9 @@ import Musorka from "../../assets/musorka.svg";
 import styles from "./Todo.module.scss";
 
 export const ToDo = () => {
-  const todos = useSelector((state: RootState) => state.todos.todo);
+  const todos = useSelector((state: RootState) =>
+    state.todos.todo.filter((task) => !task.actived),
+  );
   const dispatch = useDispatch();
   const taskList = todos.length;
   return (
