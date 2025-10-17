@@ -1,17 +1,15 @@
+import { useDispatch, useSelector } from "react-redux";
+
+import { type RootState } from "../../Store/store";
+import { type Task, removeTask, toggelTask } from "../../Store/taskSlisce";
 import Musorka from "../../assets/musorka.svg";
 
 import styles from "./Todo.module.scss";
 
-/* Блок Список дел.
- После создания задачи она попадает в этот список.
-  Список задач идет в порядке добавления:
-   новые появляется вверху.
-Каждый элемент списка должен содержать: 
-чекбокс, название и кнопку “Удалить”
-Заголовок должен соответствовать шаблону: “Список дел - X”,
- где X - количество элементов в списке. */
 export const ToDo = () => {
-  const taskList: number = 4;
+  const todos = useSelector((state: RootState) => state.todos.todo);
+  const dispatch = useDispatch();
+  const taskList = todos.length;
   return (
     <div className={styles.container}>
       <section className={styles.section}>
@@ -19,34 +17,34 @@ export const ToDo = () => {
           <h4>Список дел - {taskList}</h4>
         </div>
         <ul>
-          <li className={`${styles.listItems}`}>
-            <p className={`${styles.itemsNames}`}>Купить хлеб</p>
-            <div>
-              <input type="checkbox" name="" id="" />
-              <img src={Musorka} alt="" />
-            </div>
-          </li>
-          <li className={`${styles.listItems}`}>
-            <p className={`${styles.itemsNames}`}>Помыть посуду</p>
-            <div>
-              <input type="checkbox" name="" id="" />
-              <img src={Musorka} alt="кнопка удалить задачу" />
-            </div>
-          </li>
-          <li className={`${styles.listItems}`}>
-            <p className={`${styles.itemsNames}`}>Освоить JS</p>
-            <div>
-              <input type="checkbox" name="" id="" />
-              <img src={Musorka} alt="" />
-            </div>
-          </li>
-          <li className={`${styles.listItems}`}>
-            <p className={`${styles.itemsNames}`}>Освоить React</p>
-            <div>
-              <input type="checkbox" name="" id="" />
-              <img src={Musorka} alt="" />
-            </div>
-          </li>
+          {todos
+            .slice()
+            .reverse()
+            .map((task: Task) => (
+              <li key={task.id} className={styles.listItems}>
+                <p className={styles.itemsNames}>{task.text}</p>
+                <div>
+                  <input
+                    type="checkbox"
+                    checked={task.actived}
+                    onChange={() => dispatch(toggelTask({ id: task.id }))}
+                  />
+                  <img
+                    src={Musorka}
+                    alt="кнопка удалить задачу"
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          `Вы действительно хотите удалить ${task.text}?`,
+                        )
+                      ) {
+                        dispatch(removeTask({ id: task.id }));
+                      }
+                    }}
+                  />
+                </div>
+              </li>
+            ))}
         </ul>
       </section>
     </div>

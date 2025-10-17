@@ -1,9 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import taskReducer from "./taskSlisce.ts";
+import taskReducer, { type Task } from "./taskSlisce.ts";
 
+interface RootState {
+  todos: {
+    todo: Task[];
+  };
+}
 export const store = configureStore({
   reducer: {
     todos: taskReducer,
   },
 });
+export type { RootState };

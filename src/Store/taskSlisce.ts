@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-interface Task {
+export interface Task {
   id: number;
   text: string;
   actived: boolean;
