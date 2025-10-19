@@ -1,3 +1,5 @@
+@import "../../style/variables";
+@import "../../style/mixins";
 .container {
   display: flex;
   justify-content: center;
@@ -7,28 +9,31 @@
   gap: 11px;
 }
 .writeTask {
-  width: 381px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid #3e1671;
-  background-color: #0d0714;
-  color: #9e78cf;
+  @include font-main(1rem);
+  width: 23.8rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid $color-input;
+  background-color: $color-primary;
+  color: $color-button;
   padding-left: 10px;
-  font-family: Inter;
-  font-weight: 400;
-  font-size: 16px;
+
+  &::placeholder {
+    color: $color-placeholder;
+  }
 }
+
 button {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border-width: 1px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid $color-input;
   background-image: url("../../assets/krest.svg");
   background-repeat: no-repeat;
   background-position: center;
 }
 .addTask {
-  background-color: #9e78cf;
+  background-color: $color-button;
   cursor: pointer;
 }
 .Error {

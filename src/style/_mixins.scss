@@ -1,0 +1,39 @@
+// для шрифта
+@mixin font-main($size: 16px) {
+  font-family: $font-family-main;
+  font-weight: $font-weight-regular;
+  font-style: $font-style-regular;
+  line-height: $line-height-base;
+  letter-spacing: $letter-spacing-base;
+  font-size: $size;
+}
+@mixin flex($justify: flex-start, $align: stretch, $direction: row, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+  gap: $gap;
+}
+@mixin checkbox(
+  $color,
+  $size: 1.375rem,
+  $radius: 0.3125rem,
+  $bg: $color-second,
+  $icon: "../../assets/galka.svg"
+) {
+  appearance: none;
+  width: $size;
+  height: $size;
+  border: 1px solid $color;
+  border-radius: $radius;
+  cursor: pointer;
+  background-color: $bg;
+
+  &:checked {
+    background-color: $bg;
+    border-color: $color;
+    background-image: url(#{$icon});
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}

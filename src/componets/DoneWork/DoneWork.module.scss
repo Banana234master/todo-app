@@ -1,61 +1,42 @@
+@import "../../style/variables";
+@import "../../style/mixins";
 .container {
-  display: flex;
-  justify-content: center;
+  @include flex(center);
 }
+
 .section {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include flex(flex-start, stretch, column, 1.125rem);
 }
+
 .namesBlock {
-  color: white;
-  font-family: Inter;
-  font-weight: 400;
-  font-size: 16px;
+  @include font-main(1rem);
+  color: $color-text-second;
 }
+
 .listItems {
-  display: flex;
+  @include flex(space-between, center);
   list-style: none;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #15101c;
-  border-radius: 10px;
-  width: 432px;
-  height: 75px;
-  padding: 0 20px;
+  background-color: $color-second;
+  border-radius: 0.625rem;
+  width: 27rem;
+  height: 4.68rem;
+  padding: 0 1.25rem;
 
   .itemsNames {
-    color: #78cfb0;
-    font-family: Play;
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
+    @include font-main(1rem);
+    color: $color-done;
     text-decoration: line-through;
   }
 
   div {
+    @include flex(flex-start, center, row, 0.9219rem);
+
     input {
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border: 1px solid #9e78cf;
-      border-radius: 5px;
-      cursor: pointer;
-      background-color: #15101c;
+      @include checkbox($color-text-first);
     }
-    input:checked {
-      background-color: #15101c;
-      border-color: #9e78cf;
-      background-image: url("../../assets/galka.svg");
-      background-repeat: no-repeat;
-      background-position: center;
-    }
+
     img {
       cursor: pointer;
     }
-
-    display: flex;
-    align-items: center;
-    gap: 14.75px;
   }
 }
