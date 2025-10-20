@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
 }
-.NewWork {
+.newWork {
   display: flex;
   gap: 11px;
 }
@@ -23,7 +23,7 @@
   }
 }
 
-button {
+.addButton {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.625rem;
@@ -36,7 +36,7 @@ button {
   background-color: $color-button;
   cursor: pointer;
 }
-.Error {
+.error {
   background-color: gray;
   cursor: not-allowed;
 }

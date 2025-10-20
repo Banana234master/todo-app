@@ -34,7 +34,10 @@
     input {
       @include checkbox($color-text-first);
     }
-
+    button {
+      border: none;
+      background: none;
+    }
     img {
       cursor: pointer;
     }

@@ -1,7 +1,7 @@
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
-import { addTask } from "../../Store/taskSlisce";
+import { addTask } from "../../store/taskSlice";
 
 import styles from "./NewWork.module.scss";
 
@@ -19,7 +19,7 @@ export const NewWork = () => {
   };
   return (
     <section className={`${styles.container}`}>
-      <form className={`${styles.NewWork}`} onSubmit={handleSubmit(onSubmit)}>
+      <form className={`${styles.newWork}`} onSubmit={handleSubmit(onSubmit)}>
         <input
           type="text"
           placeholder="Новая задача"
@@ -28,7 +28,7 @@ export const NewWork = () => {
         />
         <button
           type="submit"
-          className={value === "" ? styles.Error : styles.addTask}
+          className={`${value === "" ? styles.error : styles.addTask} ${styles.addButton}`}
         ></button>
       </form>
     </section>

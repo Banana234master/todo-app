@@ -1,8 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { type RootState } from "../../Store/store";
-import { type Task, removeTask, toggelTask } from "../../Store/taskSlisce";
 import Musorka from "../../assets/musorka.svg";
+import { type RootState } from "../../store/store";
+import { type Task, removeTask, toggelTask } from "../../store/taskSlice";
 
 import styles from "./Todo.module.scss";
 
@@ -31,9 +31,7 @@ export const ToDo = () => {
                     checked={task.actived}
                     onChange={() => dispatch(toggelTask({ id: task.id }))}
                   />
-                  <img
-                    src={Musorka}
-                    alt="кнопка удалить задачу"
+                  <button
                     onClick={() => {
                       if (
                         window.confirm(
@@ -43,7 +41,9 @@ export const ToDo = () => {
                         dispatch(removeTask({ id: task.id }));
                       }
                     }}
-                  />
+                  >
+                    <img src={Musorka} alt="кнопка удалить задачу" />
+                  </button>
                 </div>
               </li>
             ))}

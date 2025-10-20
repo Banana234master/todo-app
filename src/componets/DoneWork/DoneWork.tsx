@@ -1,8 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { type RootState } from "../../Store/store";
-import { type Task, removeTask, toggelTask } from "../../Store/taskSlisce";
 import Musorka from "../../assets/musorka.svg";
+import { type RootState } from "../../store/store";
+import { type Task, removeTask, toggelTask } from "../../store/taskSlice";
 
 import styles from "./DoneWork.module.scss";
 
@@ -20,17 +20,16 @@ export const DoneWork = () => {
             .slice()
             .reverse()
             .map((task: Task) => (
-              <li className={`${styles.listItems}`}>
-                <p className={`${styles.itemsNames}`}>{task.text} </p>
+              <li className={styles.listItems}>
+                <p className={styles.itemsNames}>{task.text} </p>
                 <div>
                   <input
                     type="checkbox"
                     checked={task.actived}
                     onChange={() => dispatch(toggelTask({ id: task.id }))}
                   />
-                  <img
-                    src={Musorka}
-                    alt="кнопка удалить задачу"
+                  <button
+                    className=""
                     onClick={() => {
                       if (
                         window.confirm(
@@ -40,7 +39,9 @@ export const DoneWork = () => {
                         dispatch(removeTask({ id: task.id }));
                       }
                     }}
-                  />
+                  >
+                    <img src={Musorka} alt="кнопка удалить задачу" />
+                  </button>
                 </div>
               </li>
             ))}
