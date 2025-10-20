@@ -1,5 +1,5 @@
-@import "../../style/variables";
-@import "../../style/mixins";
+@use "../../style/variables";
+@use "../../style/mixins";
 .container {
   display: flex;
   justify-content: center;
@@ -9,17 +9,17 @@
   gap: 11px;
 }
 .writeTask {
-  @include font-main(1rem);
+  @include mixins.font-main(1rem);
   width: 23.8rem;
   height: 2.5rem;
   border-radius: 0.625rem;
-  border: 1px solid $color-input;
-  background-color: $color-primary;
-  color: $color-button;
+  border: 1px solid variables.$color-input;
+  background-color: variables.$color-primary;
+  color: variables.$color-button;
   padding-left: 10px;
 
   &::placeholder {
-    color: $color-placeholder;
+    color: variables.$color-placeholder;
   }
 }
 
@@ -27,13 +27,13 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.625rem;
-  border: 1px solid $color-input;
+  border: 1px solid variables.$color-input;
   background-image: url("../../assets/krest.svg");
   background-repeat: no-repeat;
   background-position: center;
 }
 .addTask {
-  background-color: $color-button;
+  background-color: variables.$color-button;
   cursor: pointer;
 }
 .error {
