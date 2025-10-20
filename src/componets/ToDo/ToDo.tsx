@@ -19,34 +19,31 @@ export const ToDo = () => {
           <h4>Список дел - {tasksCount}</h4>
         </div>
         <ul>
-          {todos
-            .slice()
-            .reverse()
-            .map((task: Task) => (
-              <li key={task.id} className={styles.listItems}>
-                <p className={styles.itemsNames}>{task.text}</p>
-                <div>
-                  <input
-                    type="checkbox"
-                    checked={task.actived}
-                    onChange={() => dispatch(toggelTask({ id: task.id }))}
-                  />
-                  <button
-                    onClick={() => {
-                      if (
-                        window.confirm(
-                          `Вы действительно хотите удалить ${task.text}?`,
-                        )
-                      ) {
-                        dispatch(removeTask({ id: task.id }));
-                      }
-                    }}
-                  >
-                    <img src={Musorka} alt="кнопка удалить задачу" />
-                  </button>
-                </div>
-              </li>
-            ))}
+          {[...todos].reverse().map((task: Task) => (
+            <li key={task.id} className={styles.listItems}>
+              <p className={styles.itemsNames}>{task.text}</p>
+              <div>
+                <input
+                  type="checkbox"
+                  checked={task.actived}
+                  onChange={() => dispatch(toggelTask({ id: task.id }))}
+                />
+                <button
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        `Вы действительно хотите удалить ${task.text}?`,
+                      )
+                    ) {
+                      dispatch(removeTask({ id: task.id }));
+                    }
+                  }}
+                >
+                  <img src={Musorka} alt="кнопка удалить задачу" />
+                </button>
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

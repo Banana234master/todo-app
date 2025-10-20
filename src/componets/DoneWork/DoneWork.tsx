@@ -15,35 +15,32 @@ export const DoneWork = () => {
       <section className={styles.section}>
         <h4 className={styles.namesBlock}>Завершено - {doneTodo.length}</h4>
         <ul>
-          {doneTodo
-            .slice()
-            .reverse()
-            .map((task: Task) => (
-              <li key={task.id} className={styles.listItems}>
-                <p className={styles.itemsNames}>{task.text} </p>
-                <div>
-                  <input
-                    type="checkbox"
-                    checked={task.actived}
-                    onChange={() => dispatch(toggelTask({ id: task.id }))}
-                  />
-                  <button
-                    className=""
-                    onClick={() => {
-                      if (
-                        window.confirm(
-                          `Вы действительно хотите удалить ${task.text}?`,
-                        )
-                      ) {
-                        dispatch(removeTask({ id: task.id }));
-                      }
-                    }}
-                  >
-                    <img src={Musorka} alt="кнопка удалить задачу" />
-                  </button>
-                </div>
-              </li>
-            ))}
+          {[...doneTodo].reverse().map((task: Task) => (
+            <li key={task.id} className={styles.listItems}>
+              <p className={styles.itemsNames}>{task.text} </p>
+              <div>
+                <input
+                  type="checkbox"
+                  checked={task.actived}
+                  onChange={() => dispatch(toggelTask({ id: task.id }))}
+                />
+                <button
+                  className=""
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        `Вы действительно хотите удалить ${task.text}?`,
+                      )
+                    ) {
+                      dispatch(removeTask({ id: task.id }));
+                    }
+                  }}
+                >
+                  <img src={Musorka} alt="кнопка удалить задачу" />
+                </button>
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     </div>
