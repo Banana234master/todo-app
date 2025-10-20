@@ -1,22 +1,22 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
 import Musorka from "../../assets/musorka.svg";
-import { type RootState } from "../../store/store";
+import { useAppSelector } from "../../store/hooks";
 import { type Task, removeTask, toggelTask } from "../../store/taskSlice";
 
 import styles from "./Todo.module.scss";
 
 export const ToDo = () => {
-  const todos = useSelector((state: RootState) =>
+  const todos = useAppSelector((state) =>
     state.todos.todo.filter((task) => !task.actived),
   );
   const dispatch = useDispatch();
-  const taskList = todos.length;
+  const tasksCount = todos.length;
   return (
     <div className={styles.container}>
       <section className={styles.section}>
         <div className={styles.namesBlock}>
-          <h4>Список дел - {taskList}</h4>
+          <h4>Список дел - {tasksCount}</h4>
         </div>
         <ul>
           {todos

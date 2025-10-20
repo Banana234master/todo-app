@@ -5,16 +5,16 @@ import { addTask } from "../../store/taskSlice";
 
 import styles from "./NewWork.module.scss";
 
-interface myForm {
-  newDo: string;
+interface MyForm {
+  newTask: string;
 }
 
 export const NewWork = () => {
   const dispatch = useDispatch();
-  const { register, handleSubmit, watch, reset } = useForm<myForm>();
-  const value = watch("newDo");
-  const onSubmit: SubmitHandler<myForm> = (data) => {
-    dispatch(addTask({ id: Date.now(), text: data.newDo }));
+  const { register, handleSubmit, watch, reset } = useForm<MyForm>();
+  const value = watch("newTask");
+  const onSubmit: SubmitHandler<MyForm> = (data) => {
+    dispatch(addTask({ id: Date.now(), text: data.newTask }));
     reset();
   };
   return (
@@ -23,7 +23,7 @@ export const NewWork = () => {
         <input
           type="text"
           placeholder="Новая задача"
-          {...register("newDo", { required: true })}
+          {...register("newTask", { required: true })}
           className={`${styles.writeTask}`}
         />
         <button
